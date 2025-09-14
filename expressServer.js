@@ -28,6 +28,25 @@ app.get("/:name", (req, res) => {
     res.send("Hello " + req.params.name);
 });
 
+// Create a route to fetch month info
+app.get("/fetchMonth/:num", (req, res) => {
+    const monthNames = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+    ];
+    const int_num = parseInt(req.params.num, 10);
+    if (Number.isNaN(int_num)) {
+      res.status(400).send("Not a number");
+      return;
+    }
+    const monthIndex = int_num - 1;
+    if (monthIndex >= 0 && monthIndex < 12) {
+        res.send(monthNames[monthIndex]);
+    } else {
+        res.send("Invalid month number. Please provide a number between 1 and 12.");
+    }
+});
+
 // Start the server and listen on port 3333
 app.listen(3333, () => {
     console.log(`Listening at http://localhost:3333`);
